@@ -13,7 +13,7 @@ Select the lines, then choose a command under **Plugins > Listify**. To give a c
 - Partly selected lines count as whole lines.
 - Blank lines are skipped, and spaces around an item are removed.
 - With quotes, a quote inside an item is doubled: `O'Brien` becomes `'O''Brien'`.
-- One Undo brings the original lines back.
+
 
 ## Install
 
