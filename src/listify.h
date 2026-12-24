@@ -3,8 +3,8 @@
 #include <string_view>
 
 // Turns lines into a list for a SQL IN statement: ('a' / ,'b' / ,'c'), one item per line.
-// Spaces around an item are dropped and blank lines skipped. Returns "" if there are no items.
-inline std::string listify(std::string_view text, bool quotes, std::string_view eol) {
+// Blank lines are skipped. With trim, spaces and tabs around an item are dropped. Returns "" if there are no items.
+inline std::string listify(std::string_view text, bool quotes, bool trim, std::string_view eol) {
 	std::string out;
 	out.reserve(text.size() * 2 + 2);
 	while (!text.empty()) {
@@ -13,7 +13,7 @@ inline std::string listify(std::string_view text, bool quotes, std::string_view 
 		text.remove_prefix(end == text.npos ? text.size() : end + 1); // the \n of a \r\n counts as one more blank line
 		const size_t first = item.find_first_not_of(" \t");
 		if (first == item.npos) continue;
-		item = item.substr(first, item.find_last_not_of(" \t") - first + 1);
+		if (trim) item = item.substr(first, item.find_last_not_of(" \t") - first + 1);
 		if (out.empty()) out += '(';
 		else { out += eol; out += ','; }
 		if (!quotes) { out += item; continue; }

@@ -1,5 +1,6 @@
 // Listify - Notepad++ plugin: turns the selected lines into a list for a SQL IN statement.
 #include <windows.h>
+#include <filesystem>
 #include <iterator>
 #include <new>
 #include "PluginInterface.h"
@@ -8,6 +9,8 @@
 namespace {
 
 NppData npp;
+bool trim = true;
+std::wstring settingsFile;
 
 void say(const wchar_t* text) { MessageBoxW(npp._nppHandle, text, L"Listify", MB_OK | MB_ICONINFORMATION); }
 
@@ -31,7 +34,7 @@ void convert(bool quotes) {
 	const LRESULT mode = sci(SCI_GETEOLMODE);
 	const char* eol = mode == SC_EOL_CRLF ? "\r\n" : mode == SC_EOL_CR ? "\r" : "\n";
 	const char* text = (const char*)sci(SCI_GETRANGEPOINTER, from, to - from);
-	const std::string list = text ? listify({ text, (size_t)(to - from) }, quotes, eol) : "";
+	const std::string list = text ? listify({ text, (size_t)(to - from) }, quotes, trim, eol) : "";
 	if (list.empty()) return say(L"The selected lines are blank.");
 
 	sci(SCI_SETSTATUS, SC_STATUS_OK);
@@ -46,13 +49,40 @@ void run(bool quotes) {
 	catch (const std::bad_alloc&) { say(L"Not enough memory to make this list. If the text changed, use Undo."); }
 }
 
+void toggleTrim();
+
+// Hotkeys are saved by position in this list, so add new commands at the end.
+constexpr int kTrimItem = 3;
 FuncItem items[] = {
 	{ L"Listify with Quotes", [] { run(true); } },
-	{ L"Listify without Quotes", [] { run(false); } } };
+	{ L"Listify without Quotes", [] { run(false); } },
+	{ L"", nullptr },
+	{ L"Trim Spaces", toggleTrim } };
+
+void toggleTrim() {
+	trim = !trim;
+	SendMessageW(npp._nppHandle, NPPM_SETMENUITEMCHECK, items[kTrimItem]._cmdID, trim);
+	if (settingsFile.empty()) return;
+	std::error_code ignored;
+	std::filesystem::create_directories(std::filesystem::path(settingsFile).parent_path(), ignored); // missing in a new Notepad++
+	WritePrivateProfileStringW(L"Listify", L"TrimSpaces", trim ? L"1" : L"0", settingsFile.c_str());
+}
+
+void loadSettings() {
+	const LRESULT length = SendMessageW(npp._nppHandle, NPPM_GETPLUGINSCONFIGDIR, 0, 0);
+	if (length > 0) {
+		std::wstring dir(length + 1, L'\0');
+		if (SendMessageW(npp._nppHandle, NPPM_GETPLUGINSCONFIGDIR, dir.size(), (LPARAM)dir.data())) {
+			settingsFile = std::wstring(dir.c_str()) + L"\\Listify.ini";
+			trim = GetPrivateProfileIntW(L"Listify", L"TrimSpaces", 1, settingsFile.c_str()) != 0;
+		}
+	}
+	items[kTrimItem]._init2Check = trim;
+}
 
 }
 
-extern "C" __declspec(dllexport) void setInfo(NppData d) { npp = d; }
+extern "C" __declspec(dllexport) void setInfo(NppData d) { npp = d; loadSettings(); }
 extern "C" __declspec(dllexport) const wchar_t* getName() { return L"Listify"; }
 extern "C" __declspec(dllexport) FuncItem* getFuncsArray(int* n) { *n = (int)std::size(items); return items; }
 extern "C" __declspec(dllexport) void beNotified(SCNotification*) {}
