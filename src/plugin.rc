@@ -12,12 +12,12 @@ BEGIN
 	BEGIN
 		BLOCK "040904b0"
 		BEGIN
-			VALUE "FileDescription", "Listify plugin for Notepad++"
+			VALUE "FileDescription", "NppListify plugin for Notepad++"
 			VALUE "FileVersion", VERSION_TEXT
-			VALUE "InternalName", "Listify"
-			VALUE "LegalCopyright", "Listify contributors, GNU GPL v3"
-			VALUE "OriginalFilename", "Listify.dll"
-			VALUE "ProductName", "Listify"
+			VALUE "InternalName", "NppListify"
+			VALUE "LegalCopyright", "NppListify contributors, GNU GPL v3"
+			VALUE "OriginalFilename", "NppListify.dll"
+			VALUE "ProductName", "NppListify"
 			VALUE "ProductVersion", VERSION_TEXT
 		END
 	END

@@ -1,4 +1,4 @@
-// Listify - Notepad++ plugin: turns the selected lines into a list for a SQL IN statement.
+// NppListify - Notepad++ plugin: turns the selected lines into a list for a SQL IN statement.
 #include <windows.h>
 #include <filesystem>
 #include <iterator>
@@ -73,7 +73,7 @@ void loadSettings() {
 	if (length > 0) {
 		std::wstring dir(length + 1, L'\0');
 		if (SendMessageW(npp._nppHandle, NPPM_GETPLUGINSCONFIGDIR, dir.size(), (LPARAM)dir.data())) {
-			settingsFile = std::wstring(dir.c_str()) + L"\\Listify.ini";
+			settingsFile = std::wstring(dir.c_str()) + L"\\NppListify.ini";
 			trim = GetPrivateProfileIntW(L"Listify", L"TrimSpaces", 1, settingsFile.c_str()) != 0;
 		}
 	}
