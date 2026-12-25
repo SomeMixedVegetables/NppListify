@@ -12,7 +12,7 @@ Select the lines, then choose a command under **Plugins > Listify**. To give a c
 
 - Partly selected lines count as whole lines.
 - Blank lines are skipped, also lines with only spaces and tabs. Non-breaking spaces, which often come along from web pages, count as spaces.
-- **Trim Spaces** in the same menu removes spaces, tabs and non-breaking spaces around each item. It is on by default; choose it to turn it off or on. The choice is kept in `NppListify.ini` in the Notepad++ plugin configuration folder.
+- **Trim Spaces** in the same menu removes spaces, tabs and non-breaking spaces around each item. It is on by default; choose it to turn it off or on.
 - With quotes, a quote inside an item is doubled: `O'Brien` becomes `'O''Brien'`.
 
 
