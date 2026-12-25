@@ -20,8 +20,6 @@ Select the lines, then choose a command under **Plugins > Listify**. To give a c
 
 Needs 64-bit Notepad++. Copy `NppListify.dll` to `C:\Program Files\Notepad++\plugins\NppListify\NppListify.dll` (the folder must have this name) and restart Notepad++. The commands are under **Plugins > Listify**.
 
-Versions up to 1.2.0 were called Listify. When updating from one, delete the old `plugins\Listify` folder, or the menu shows up twice, and set your hotkeys again.
-
 ## Build
 
 With Visual Studio and its C++ tools installed, run `.\tools\build.ps1`. It runs the tests and makes `build\NppListify.dll`.
