@@ -14,6 +14,14 @@ std::wstring settingsFile;
 
 void say(const wchar_t* text) { MessageBoxW(npp._nppHandle, text, L"Listify", MB_OK | MB_ICONINFORMATION); }
 
+// A non-breaking space in the encoding of the document. None in the ANSI encodings of Chinese, Japanese and Korean,
+// where its byte can be half of a character.
+const char* nonBreakingSpace(LRESULT codePage) {
+	if (codePage == SC_CP_UTF8) return "\xC2\xA0";
+	CPINFO info;
+	return GetCPInfo(CP_ACP, &info) && info.MaxCharSize == 1 ? "\xA0" : "";
+}
+
 void convert(bool quotes) {
 	int which = 0;
 	SendMessageW(npp._nppHandle, NPPM_GETCURRENTSCINTILLA, 0, (LPARAM)&which);
@@ -34,7 +42,7 @@ void convert(bool quotes) {
 	const LRESULT mode = sci(SCI_GETEOLMODE);
 	const char* eol = mode == SC_EOL_CRLF ? "\r\n" : mode == SC_EOL_CR ? "\r" : "\n";
 	const char* text = (const char*)sci(SCI_GETRANGEPOINTER, from, to - from);
-	const std::string list = text ? listify({ text, (size_t)(to - from) }, quotes, trim, eol) : "";
+	const std::string list = text ? listify({ text, (size_t)(to - from) }, quotes, trim, eol, nonBreakingSpace(sci(SCI_GETCODEPAGE))) : "";
 	if (list.empty()) return say(L"The selected lines are blank.");
 
 	sci(SCI_SETSTATUS, SC_STATUS_OK);

@@ -23,6 +23,10 @@ int main() {
 	check("trim off keeps spaces", listify("  a \n\tb", true, false, "\n"), "('  a '\n,'\tb')");
 	check("trim off, no quotes", listify(" 1\n2 ", false, false, "\n"), "( 1\n,2 )");
 	check("trim off still skips blank lines", listify("a\n  \n\n\t\nb", true, false, "\n"), "('a'\n,'b')");
+	check("non-breaking spaces", listify("Smith\xC2\xA0\r\nJones\r\n\xC2\xA0\r\n", true, true, "\r\n"), "('Smith'\r\n,'Jones')");
+	check("mixed spaces, kept inside", listify("\xC2\xA0 \tNew\xC2\xA0York \xC2\xA0", true, true, "\n"), "('New\xC2\xA0York')");
+	check("non-breaking space, trim off", listify("a\xC2\xA0\n\xC2\xA0\nb", true, false, "\n"), "('a\xC2\xA0'\n,'b')");
+	check("letter ending in the same byte", listify("voil\xC3\xA0\n\xC3\xA0", true, true, "\n"), "('voil\xC3\xA0'\n,'\xC3\xA0')");
 	check("nothing", listify("", true, true, "\r\n"), "");
 	printf("%d of %d tests passed\n", count - failed, count);
 	return failed != 0;

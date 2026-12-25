@@ -11,8 +11,8 @@ A Notepad++ plugin that turns the selected lines into a list for a SQL `IN` stat
 Select the lines, then choose a command under **Plugins > Listify**. To give a command a key, open **Settings > Shortcut Mapper > Plugin commands**, type `Listify` in the filter and double-click the command. No keys are set by default.
 
 - Partly selected lines count as whole lines.
-- Blank lines are skipped, also lines with only spaces and tabs.
-- **Trim Spaces** in the same menu removes spaces and tabs around each item. It is on by default; choose it to turn it off or on. The choice is kept in `NppListify.ini` in the Notepad++ plugin configuration folder.
+- Blank lines are skipped, also lines with only spaces and tabs. Non-breaking spaces, which often come along from web pages, count as spaces.
+- **Trim Spaces** in the same menu removes spaces, tabs and non-breaking spaces around each item. It is on by default; choose it to turn it off or on. The choice is kept in `NppListify.ini` in the Notepad++ plugin configuration folder.
 - With quotes, a quote inside an item is doubled: `O'Brien` becomes `'O''Brien'`.
 
 
